@@ -6,8 +6,8 @@ const pkgdef :Spk.PackageDefinition = (
   id = "7mmxz5rgt5wsra30wmdss86durxddnztkjgpft84y5jxcd1gf8u0",
   manifest = (
     appTitle = (defaultText = "Pocket Binder"),
-    appVersion = 32,
-    appMarketingVersion = (defaultText = "0.3.29"),
+    appVersion = 33,
+    appMarketingVersion = (defaultText = "0.3.30"),
     actions = [(nounPhrase = (defaultText = "card collection"),
       description = (defaultText = "Create a collection with its own cards, decks, and trade history."),
       command = .command)],

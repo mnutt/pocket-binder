@@ -1,3 +1,11 @@
+## 0.3.30
+
+- Package traced Python runtime modules instead of the entire standard library; add isolated package smoke checks.
+
+- Reduce package screenshot sizes and optimize binder artwork.
+- Add project website and source repository links to the package metadata.
+- Simplify the README with clearer usage and development instructions.
+
 ## 0.3.29
 
 - License Pocket Binder under the MIT License.
