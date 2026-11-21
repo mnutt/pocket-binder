@@ -6,6 +6,7 @@ __pycache__/
 .sandstorm/.generated/
 .sandstorm/box.local.toml
 data/
+build/
 
 .DS_Store
 ._*

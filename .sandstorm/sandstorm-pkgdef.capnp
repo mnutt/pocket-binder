@@ -39,7 +39,7 @@ const pkgdef :Spk.PackageDefinition = (
     (sourcePath = "/", hidePaths = ["home", "proc", "sys", "etc/passwd", "etc/hosts", "etc/host.conf", "etc/nsswitch.conf", "etc/resolv.conf"])
   ]),
   fileList = "sandstorm-files.list",
-  alwaysInclude = ["opt/app/LICENSE", "opt/app/app.py", "opt/app/public", "opt/app/.sandstorm/launcher.sh", "usr/lib/python3.13"],
+  alwaysInclude = ["opt/app/LICENSE", "opt/app/app.py", "opt/app/public", "opt/app/.sandstorm/launcher.sh", "usr/lib/python3.13/encodings"],
   bridgeConfig = (viewInfo = (
     permissions = [(name = "edit", title = (defaultText = "edit collection"), description = (defaultText = "Import cards and manage decks."))],
     roles = [

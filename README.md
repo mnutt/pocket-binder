@@ -77,9 +77,20 @@ Package configuration and runtime scripts live in [`.sandstorm/`](.sandstorm/). 
 To build a package, exercise the app in dev mode, then stop dev mode so the traced file list is saved:
 
 ```sh
+spktool build
 spktool pack pocket-binder.spk
 spktool verify pocket-binder.spk
 ```
+
+The build hook normalizes Python's dev-traced `__pycache__` entries to source modules and adds the app's startup and error-reporting dependencies. The package includes that manifest plus the standard codec library for dynamically selected encodings, rather than all of `/usr/lib/python3.13`. Always run `spktool build` after stopping dev mode and before packing: `spktool pack` does not run the build hook automatically.
+
+After changing Python dependencies, test the actual package inside the VM:
+
+```sh
+limactl shell --workdir /opt/app sandstorm-pokemon-deck-94ec1342 bash tests/check-packaged-runtime.sh /opt/app/pocket-binder.spk
+```
+
+This unpacks the SPK into a temporary directory and runs HTTP smoke checks in a chroot using only the packaged Python interpreter and libraries. The card source is a local mock; this complements, rather than replaces, testing a grain in Sandstorm. The test harness is not shipped in the package. New lazy imports or native-library dependencies should be exercised in dev mode, followed by a build and this package check.
 
 Persistent data lives in `/var/pocket-binder/collection.sqlite3` inside the grain. The Python server relies on Sandstorm for authentication and should stay behind `sandstorm-http-bridge`.
 
