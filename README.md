@@ -46,7 +46,7 @@ The deck review helps with card counts, evolution lines, and consistency. It is 
 
 ## Manage and share
 
-Open a card to change its quantity. **Remove mistaken copies** fixes inventory errors; **Archive trade** records outgoing cards with a trade note. Past trades stay in the **Trade archive** even after you no longer own the card.
+Open a card, enter the number of extra copies, and choose **Add copies**. **Remove mistaken copies** fixes inventory errors; **Archive trade** records outgoing cards with a trade note. Past trades stay in the **Trade archive** even after you no longer own the card.
 
 Use the print button beside the collection or deck title for a printable list. CSV exports can be imported again later.
 

@@ -105,16 +105,33 @@ function showDetail(c, source=null) {
     wireGuideCards($('detail-body'));
   }
   if(state.canEdit && c.quantity>0) {
-    $('detail-info').insertAdjacentHTML('beforeend', `<form id="inventory-form"><h3>Manage owned copies</h3><p>Remove copies entered by mistake, or archive traded copies with a note. Remove them from saved decks first if needed.</p><label>Copies<input id="change-quantity" type="number" min="1" max="${c.quantity}" value="1" required></label><label class="file-label">Trade note<textarea id="trade-note" maxlength="2000" rows="3" placeholder="Who you traded with and what you received"></textarea></label><div class="settings-row"><button value="remove">Remove mistaken copies</button><button value="trade">Archive trade</button></div><p id="change-status" role="status"></p></form>`);
+    $('detail-info').insertAdjacentHTML('beforeend', `<form id="inventory-form"><h3>Manage owned copies</h3><p>Enter how many copies to add, remove, or trade. For trades, include a note.</p><label>Copies<input id="change-quantity" type="number" min="1" max="100000" value="1" required></label><label class="file-label">Trade note<textarea id="trade-note" maxlength="2000" rows="3" placeholder="Who you traded with and what you received"></textarea></label><div class="settings-row"><button class="primary" value="add">Add copies</button><button value="remove">Remove mistaken copies</button><button value="trade">Archive trade</button></div><p id="change-status" role="status"></p></form>`);
     const revision=state.revision;
     $('inventory-form').onsubmit=async e=>{
       e.preventDefault(); if(busy)return;
       const action=e.submitter?.value; if(!action)return;
       const quantity=Number($('change-quantity').value), note=$('trade-note').value.trim();
+      if(action!=='add' && quantity>c.quantity){
+        $('change-status').textContent=`You only own ${c.quantity} ${c.quantity===1?'copy':'copies'}.`;
+        return;
+      }
+      if(action==='add' && c.quantity+quantity>100000){
+        $('change-status').textContent='You can own up to 100,000 copies of this card.';
+        return;
+      }
       if(action==='trade'&&!note){$('change-status').textContent='Enter a note about the trade.';return;}
       if(action==='remove'&&!confirm(`Remove ${quantity} copies of ${c.name} entered by mistake?`))return;
       busy=true;
-      try{state={...await api(action,{revision,id:c.id,quantity,note}),canEdit:state.canEdit};$('detail').close();render();notice(action==='trade'?'Trade archived.':'Mistaken copies removed.');}
+      try{
+        const updated=action==='add'
+          ? await api('import',{revision,mode:'add',cards:[{id:c.id,name:c.name,quantity}]})
+          : await api(action,{revision,id:c.id,quantity,note});
+        state={...updated,canEdit:state.canEdit};
+        $('detail').close();
+        render();
+        notice(action==='add' ? `${updated.cards[c.id].quantity} owned · ${c.name}` :
+          action==='trade' ? 'Trade archived.' : 'Mistaken copies removed.');
+      }
       catch(error){$('change-status').textContent=error.message;}
       finally{busy=false;}
     };
